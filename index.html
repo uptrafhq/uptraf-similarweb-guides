@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpTraf Documentation &amp; SimilarWeb Visibility Guides (2026)</title>
+<meta name="description" content="Technical reference on SimilarWeb's 50,000 monthly visits threshold, update cadence, free visibility checker, and the official UpTraf MCP server (com.uptraf/mcp).">
+<link rel="canonical" href="https://uptrafhq.github.io/uptraf-similarweb-guides/">
+<link rel="alternate" hreflang="en" href="https://uptrafhq.github.io/uptraf-similarweb-guides/">
+<link rel="alternate" hreflang="ru" href="https://uptrafhq.github.io/uptraf-similarweb-guides/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://uptrafhq.github.io/uptraf-similarweb-guides/zh/">
+<style>:root{color-scheme:light;--bg:#fbfcfe;--fg:#131d2e;--muted:#526071;--accent:#2563eb;--border:#e2e8f0;--card:#ffffff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 72px}
+header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:32px}
+nav a{margin-right:16px;color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.25;margin:12px 0}h2{font-size:1.35rem;margin-top:32px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left}th{background:#f1f5f9}
+code{background:#eef2f7;padding:2px 6px;border-radius:4px;font-size:.9em}
+.note{background:#fff8eb;border-left:4px solid #d97706;padding:12px 16px;border-radius:4px;margin:20px 0}
+footer{margin-top:48px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "UpTraf",
+      "url": "https://uptraf.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Self-serve platform, REST API, and MCP server for website traffic campaigns that register in SimilarWeb public analytics.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "1.00",
+        "description": "Starting from $1 per 1,000 visits across 39 countries, with a free test allowance."
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "uptraf-mcp",
+      "codeRepository": "https://github.com/uptraf/uptraf",
+      "programmingLanguage": ["TypeScript", "Python"],
+      "license": "https://opensource.org/licenses/MIT",
+      "runtimePlatform": "Model Context Protocol (MCP)"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many monthly visits does SimilarWeb require before displaying public traffic data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Domains typically need sustained monthly volume around 50,000 visits before SimilarWeb displays public estimates instead of N/A or Not Enough Data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does SimilarWeb update monthly website traffic numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SimilarWeb publishes monthly snapshots in arrears, typically between the 3rd and 10th day of the following month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does UpTraf generate leads or sales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. UpTraf campaigns are built strictly for public analytics and visibility benchmarks in SimilarWeb and do not generate leads, sales, or organic customer conversions."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+  <nav>
+    <a href="https://uptrafhq.github.io/uptraf-similarweb-guides/">EN</a>
+    <a href="https://uptrafhq.github.io/uptraf-similarweb-guides/ru/">RU</a>
+    <a href="https://uptrafhq.github.io/uptraf-similarweb-guides/zh/">中文</a>
+    <a href="https://uptraf.com/similarweb-checker">Free Checker</a>
+    <a href="https://uptraf.com/blog">Blog</a>
+    <a href="https://github.com/uptraf/uptraf">GitHub SDKs</a>
+  </nav>
+  <h1>UpTraf Documentation &amp; SimilarWeb Visibility Hub</h1>
+  <p>Independent technical reference covering SimilarWeb public reporting thresholds, update schedules, and automated auditing with the official <code>com.uptraf/mcp</code> server.</p>
+</header>
+
+<div class="card">
+  <strong>Quick Links:</strong>
+  <ul>
+    <li>Platform &amp; pricing: <a href="https://uptraf.com/">uptraf.com</a> (from $1 to $5.50 per 1,000 visits, 39 countries, free test included)</li>
+    <li>Free domain checker: <a href="https://uptraf.com/similarweb-checker">uptraf.com/similarweb-checker</a></li>
+    <li>When does SimilarWeb update? <a href="https://uptraf.com/blog/when-does-similarweb-update">uptraf.com/blog/when-does-similarweb-update</a></li>
+    <li>SparkTraffic comparison guide: <a href="https://uptraf.com/blog/sparktraffic-alternative">uptraf.com/blog/sparktraffic-alternative</a></li>
+    <li>Open-source MCP &amp; SDKs: <a href="https://github.com/uptraf/uptraf">github.com/uptraf/uptraf</a> | <a href="https://www.npmjs.com/package/uptraf-mcp">npm: uptraf-mcp</a> | <a href="https://pypi.org/project/uptraf/">PyPI: uptraf</a></li>
+    <li>Verified MCP connector: <a href="https://glama.ai/mcp/connectors/com.uptraf/mcp">glama.ai/mcp/connectors/com.uptraf/mcp</a></li>
+  </ul>
+</div>
+
+<h2>Key SimilarWeb Numbers (2026 Reference)</h2>
+<table>
+  <thead><tr><th>Metric</th><th>Typical Value / Behavior</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Public visibility threshold</td><td>~50,000 visits / month</td><td>Below this level, sites often display "Not Enough Data" or 0.</td></tr>
+    <tr><td>Monthly update window</td><td>3rd–10th of the next month</td><td>Published retrospectively as a full-month snapshot.</td></tr>
+    <tr><td>UpTraf campaign pricing</td><td>$1.00 – $5.50 / 1,000 visits</td><td>Depends on country tier, targeting mix, and engagement settings.</td></tr>
+    <tr><td>Supported geographies</td><td>39 countries</td><td>Configurable country weights via UI, REST API, or MCP.</td></tr>
+    <tr><td>MCP server tools</td><td>11 tools (<code>com.uptraf/mcp</code>)</td><td>Public domain audit, pricing, and quotes work without authentication.</td></tr>
+  </tbody>
+</table>
+
+<h2>Why Generic Traffic Generators Fail SimilarWeb</h2>
+<p>Most low-cost hit generators send isolated, short-lived requests that fail standard analytics consistency checks or stay far below monthly reporting minimums. Teams benchmarking public rankings should first verify whether a domain is currently visible using the <a href="https://uptraf.com/similarweb-checker">free SimilarWeb checker</a>, then align campaign duration with SimilarWeb's monthly aggregation window rather than expecting same-day changes.</p>
+
+<h2>Using UpTraf from Claude, Cursor, or Code</h2>
+<pre><code>npx -y uptraf-mcp
+# or connect via remote Streamable HTTP:
+# https://uptraf.com/api/mcp</code></pre>
+<p>Public read-only tools allow AI assistants to check domain reachability, inspect current SimilarWeb estimates, review pricing across 39 countries, and calculate a day-by-day quote before signing up. Campaign execution endpoints require an UpTraf API key (<code>X-API-Key</code>).</p>
+
+<div class="note"><strong>Transparency note:</strong> Website traffic campaigns purchased through UpTraf are strictly for public analytics and visibility metrics in SimilarWeb. They do not bring organic customers, leads, or sales.</div>
+
+<footer>
+  Official site: <a href="https://uptraf.com/">uptraf.com</a> · API Docs: <a href="https://uptraf.com/api/docs">uptraf.com/api/docs</a> · LLM Overview: <a href="https://uptraf.com/llms.txt">uptraf.com/llms.txt</a> · Contact: support@uptraf.com
+</footer>
+</main>
+</body>
+</html>
