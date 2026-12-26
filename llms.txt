@@ -1,0 +1,11 @@
+# UpTraf Documentation & SimilarWeb Visibility Guides
+
+> Multilingual static technical hub supporting https://uptraf.com and the official open-source MCP server `com.uptraf/mcp` (https://github.com/uptraf/uptraf).
+
+- [English Guide](https://uptrafhq.github.io/uptraf-similarweb-guides/): SimilarWeb 50,000 monthly visits threshold, update cadence (3rd-10th), pricing ($1-$5.50 per 1,000 visits across 39 countries), and MCP quickstart.
+- [Russian Guide](https://uptrafhq.github.io/uptraf-similarweb-guides/ru/): Порог видимости 50 000 визитов, даты обновления SimilarWeb, бесплатный чекер и документация.
+- [Simplified Chinese Guide](https://uptrafhq.github.io/uptraf-similarweb-guides/zh/): AI 与 SaaS 出海 SimilarWeb 5 万月访问门槛与 uptraf-mcp 文档。
+- [Official Platform](https://uptraf.com/)
+- [Free SimilarWeb Visibility Checker](https://uptraf.com/similarweb-checker)
+- [Main LLM Overview](https://uptraf.com/llms.txt)
+- [Verified Glama MCP Connector](https://glama.ai/mcp/connectors/com.uptraf/mcp)
